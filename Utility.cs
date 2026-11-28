@@ -851,6 +851,11 @@ namespace MatchZy
 
             GetSpawns();
 
+            // Last check before the veto, the knife round or going live: a match player still on the wrong side (e.g.
+            // put back by the game on the side they had on the veto map) is moved now, before the restart respawns everyone.
+            // The restart is delayed by at least a second, and the move happens on the next frame.
+            if (isMatchSetup) PlacePlayersOnMatchTeams();
+
             if (isPreVeto)
             {
                 CreateVeto();

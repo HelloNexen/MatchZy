@@ -1,5 +1,8 @@
 # MatchZy Changelog
 
+- Fixed players playing on the other team's side after a map change, e.g. on the first map of a series after an in-game veto, or after a reconnect. The game puts such players back on the side they had before without the team menu, which is not a team change, so MatchZy did not move them, and their rounds were credited to the other team. Before the match goes live (warmup, veto, knife round, side choice), MatchZy now checks the side of each match player when they are fully connected and again 3 seconds later, and moves every match player to their team's side right before the veto, the knife round or going live.
+- Fixed the same mix-up when the first map of the series is the map the veto was played on and the side choice is the other way round: there is no map change, and the players stayed on their veto sides. They are now moved to their team's side as soon as the veto ends.
+
 # 0.9.3
 
 ### November 13, 2026
