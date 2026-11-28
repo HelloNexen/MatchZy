@@ -53,6 +53,14 @@ public partial class MatchZy
             // Update: Commenting the below function as it was being called multiple times on map change.
             // UpdatePlayersMap();
 
+            // A player can come back already on a team without the team menu, so without a team change: after a map change
+            // (e.g. from the veto map to the first map of the series) or a reconnect, the game puts them back on the side
+            // they had before, which can be the other team's side. Move them to their team's side, now and once more a few
+            // seconds later, as the game may only restore the old side after the full connect.
+            EnsurePlayerOnMatchTeam(player, "FULL CONNECT");
+            CCSPlayerController connectedPlayer = player;
+            AddTimer(3.0f, () => EnsurePlayerOnMatchTeam(connectedPlayer, "FULL CONNECT +3s"));
+
             if (readyAvailable && !matchStarted)
             {
                 // Start Warmup when first player connect and match is not started.
