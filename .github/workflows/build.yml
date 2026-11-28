@@ -116,6 +116,8 @@ jobs:
             MatchZy-${{ env.MATCHZY_VERSION }}-with-cssharp-windows.zip
 
       - name: Publish Discord Notification
+        # Forks have no DISCORD_WEBHOOK secret: a failed notification must not fail the release.
+        continue-on-error: true
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         uses: Ilshidur/action-discord@0.3.2

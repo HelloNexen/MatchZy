@@ -61,6 +61,10 @@ namespace MatchZy
             }
         }
 
+        // "!r" / "/r" in chat (CounterStrikeSharp chat triggers) and css_r in the console, as ".r".
+        [ConsoleCommand("css_r", "Marks the player ready")]
+        public void OnPlayerReadyShort(CCSPlayerController? player, CommandInfo? command) => OnPlayerReady(player, command);
+
         [ConsoleCommand("css_ready", "Marks the player ready")]
         public void OnPlayerReady(CCSPlayerController? player, CommandInfo? command)
         {
