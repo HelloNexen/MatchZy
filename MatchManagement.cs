@@ -493,6 +493,23 @@ namespace MatchZy
             }
         }
 
+        // Moves one match player to their team's side if the game put them on another one, e.g. on the side they had on the
+        // previous map. Only before the match goes live (warmup, veto, knife round, side choice): during that time MatchZy's
+        // sides and the game's agree, while at halftime MatchZy swaps its sides before the game moves the players.
+        // Players with no team yet (fresh connect) pick one from the team menu, which only allows their side.
+        private void EnsurePlayerOnMatchTeam(CCSPlayerController? player, string context)
+        {
+            if (!(isMatchSetup || isVeto) || isMatchLive) return;
+            if (player == null || !player.IsValid || player.IsBot || player.IsHLTV) return;
+            if (player.Connected != PlayerConnectedState.Connected || player.Team == CsTeam.None) return;
+            if (matchzyTeam1.coach.Contains(player) || matchzyTeam2.coach.Contains(player)) return;
+
+            CsTeam matchTeam = GetPlayerTeam(player);
+            if (player.Team == matchTeam) return;
+            Log($"[{context}] {player.PlayerName} is on {player.Team} instead of {matchTeam}, moving them to their team's side.");
+            SwitchPlayerTeam(player, matchTeam);
+        }
+
         public void SetMapSides() {
             int mapNumber = matchConfig.CurrentMapNumber;
             if (matchConfig.MapSides[mapNumber] == "team1_ct" || matchConfig.MapSides[mapNumber] == "team2_t")
