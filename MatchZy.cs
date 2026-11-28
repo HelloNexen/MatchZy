@@ -18,7 +18,7 @@ namespace MatchZy
 
         public override string ModuleName => "MatchZy";
 
-        public override string ModuleVersion => "0.9.3-hn.2";
+        public override string ModuleVersion => "0.9.3-hn.3";
 
         public override string ModuleAuthor => "WD- (https://github.com/shobhit-pathak/)";
 
@@ -160,6 +160,10 @@ namespace MatchZy
             commandActions = new Dictionary<string, Action<CCSPlayerController?, CommandInfo?>> {
                 { ".ready", OnPlayerReady },
                 { ".r", OnPlayerReady },
+                { ".vetostart", OnVetoStartCommand },
+                { ".vetoswap", OnVetoSwapCommand },
+                { ".vetodebut", OnVetoStartCommand },
+                { ".vetoechange", OnVetoSwapCommand },
                 { ".forceready", OnForceReadyCommandCommand },
                 { ".unready", OnPlayerUnReady },
                 { ".notready", OnPlayerUnReady },
@@ -463,6 +467,15 @@ namespace MatchZy
                 // Handling player commands
                 if (commandActions.ContainsKey(message)) {
                     commandActions[message](player, null);
+                }
+
+                // Rock-Paper-Scissors moves ("pierre", ".rock", "!ciseaux"...), only read from this event as it tells whether
+                // the message went to team chat: a move sent to all chat is refused. Not a [ConsoleCommand], so that
+                // "!rock" cannot bypass that check.
+                if (isRpsPending)
+                {
+                    string? rpsMove = VetoChoiceLogic.ParseRpsMove(originalMessage);
+                    if (rpsMove != null) HandleRpsMove(player, rpsMove, @event.Teamonly);
                 }
 
                 // .forceend / .endmatch with a winner (without one they are handled by commandActions above).

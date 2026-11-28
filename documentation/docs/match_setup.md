@@ -74,6 +74,7 @@ Other optional fields (Get5 compatible):
 
 - `"skip_veto"`: `false` by default, so a `maplist` with more maps than `num_maps` is vetoed. Set it to `true` to play the first `num_maps` maps of the list in order. A `maplist` with exactly `num_maps` maps is always played in order.
 - `"veto_first"`: `team1` (default), `team2` or `random`: the team that starts the default veto. When `veto_mode` is given, it is used exactly as written.
+- `"veto_choice"`: `team1`, `team2` or `rps` (MatchZy only, not in Get5): once the captains are known, that team (with `rps`, the winner of a Rock-Paper-Scissors game between the two captains) decides with `.vetostart` / `.vetoswap` whether it starts the veto or lets the other team start it. The veto order (the default one or `veto_mode`) is kept, only the two teams are exchanged when the other team starts. Without `veto_choice`, the veto starts right away as set by `veto_first` / `veto_mode`.
 - `"side_type"`: `standard` (default), `always_knife`, `never_knife` or `random`: how sides are chosen for maps without an entry in `map_sides`.
 - `"players"` can also be an array of SteamID64s, e.g. `"players": ["76561198264582285", "76561197960265728"]`.
 - `true`/`false` fields also accept `1`/`0`.

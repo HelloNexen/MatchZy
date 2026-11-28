@@ -26,6 +26,7 @@ namespace MatchZy
 
         public void CreateVeto()
         {
+            ResetVetoChoiceState();
             SwapPlayersToTeams();
             vetoCaptains["team1"] = GetTeamCaptain("team1");
             vetoCaptains["team2"] = GetTeamCaptain("team2");
@@ -70,7 +71,8 @@ namespace MatchZy
                 Server.PrintToChatAll($"{chatPrefix} Captain for {ChatColors.Green}{matchzyTeam1.teamName}{ChatColors.Default}: {ChatColors.Green}{playerData[team1Captain].PlayerName}{ChatColors.Default}");
                 Server.PrintToChatAll($"{chatPrefix} Captain for {ChatColors.Green}{matchzyTeam2.teamName}{ChatColors.Default}: {ChatColors.Green}{playerData[team2Captain].PlayerName}{ChatColors.Default}");
 
-                HandleVetoStep();
+                // Rock-Paper-Scissors and / or the start/swap choice first, when the match config has a veto_choice.
+                StartVetoOrChoice();
                 vetoStateTimer?.Kill();
                 vetoStateTimer = null;
                 return;
@@ -186,7 +188,7 @@ namespace MatchZy
 
         public void HandeMapBanCommand(CCSPlayerController player, string map)
         {
-            if (!isVeto || SidePickPending() || player == null || map == null) return;
+            if (!isVeto || IsVetoChoiceStepPending() || SidePickPending() || player == null || map == null) return;
 
             string currentTeamToBan;
             switch (GetCurrentMapSelectionOption()) {
@@ -214,7 +216,7 @@ namespace MatchZy
 
         public void HandeMapPickCommand(CCSPlayerController player, string map)
         {
-            if (!isVeto || SidePickPending() || player == null || map == null) return;
+            if (!isVeto || IsVetoChoiceStepPending() || SidePickPending() || player == null || map == null) return;
 
             string currentTeamToPick;
             switch (GetCurrentMapSelectionOption()) 
@@ -309,6 +311,7 @@ namespace MatchZy
             Server.PrintToChatAll($"{chatPrefix} Type .ready when you are ready to resume map selection.");
             isPreVeto = true;
             isVeto = false;
+            ResetVetoChoiceState();
             if (isPaused)
             {
                 UnpauseMatch();
@@ -377,6 +380,7 @@ namespace MatchZy
             readyAvailable = true;
             isPreVeto = false;
             isVeto = false;
+            ResetVetoChoiceState();
             StartWarmup();
         }
 
@@ -417,6 +421,15 @@ namespace MatchZy
             if (!isVeto || vetoStateTimer != null) return; // Countdown still running: captains are checked when it ends.
             string? leftTeam = vetoCaptains["team1"] == userId ? "team1" : vetoCaptains["team2"] == userId ? "team2" : null;
             if (leftTeam == null) return;
+            // Waiting for Rock-Paper-Scissors or the start/swap choice: ask the new captain instead of moving on.
+            if (IsVetoChoiceStepPending())
+            {
+                Server.NextFrame(() =>
+                {
+                    if (isVeto) RepromptVetoChoiceStep();
+                });
+                return;
+            }
             // The other team's captain is replaced when it is their turn.
             if (GetActingVetoTeam() != leftTeam) return;
             Server.NextFrame(() =>
@@ -569,6 +582,7 @@ namespace MatchZy
         }
 
         public void HandleSideChoice(CsTeam side, int client) {
+            if (IsVetoChoiceStepPending()) return;
             if (!SidePickPending()) {
                 // No side selection is done by players in this case.
                 return;
@@ -718,6 +732,7 @@ namespace MatchZy
             readyAvailable = true;
             isPreVeto = false;
             isVeto = false;
+            ResetVetoChoiceState();
             StartWarmup();
         }
     }

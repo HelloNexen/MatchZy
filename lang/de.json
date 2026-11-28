@@ -161,5 +161,22 @@
     "matchzy.pause.pauserequestcanceled": "{green}{0}{default} hat die Pausenanfrage zurückgezogen.",
     "matchzy.pause.unpausedby": "{green}{0}{default} hat die Pause beendet.",
     "matchzy.pause.techhinttime": "{0} ({1}) technische Pause{2}. Verbleibende Zeit, bis jeder die Pause beenden kann: {3}",
-    "matchzy.pause.techhintawaiting": "{0} ({1}) technische Pause{2}. Warte auf Fortsetzung."
+    "matchzy.pause.techhintawaiting": "{0} ({1}) technische Pause{2}. Warte auf Fortsetzung.",
+
+    "matchzy.veto.rpsstart": "{green}Rock-Paper-Scissors{default}: the winner chooses which team starts the veto. Captains, type {green}rock{default}, {green}paper{default} or {green}scissors{default} in {lightblue}TEAM CHAT ONLY{default}.",
+    "matchzy.veto.rpsprompt": "You are the captain: type {green}rock{default}, {green}paper{default} or {green}scissors{default} in {lightblue}team chat{default} (French works too: {green}pierre{default}, {green}feuille{default}, {green}ciseaux{default}).",
+    "matchzy.veto.rpsteamchatonly": "Send your Rock-Paper-Scissors move in {lightblue}team chat{default} only: in all chat the other team can see it. Your move was not taken.",
+    "matchzy.veto.rpsalreadychosen": "Your team has already chosen. Waiting for the other captain.",
+    "matchzy.veto.rpschoicemade": "{green}{0}{default} has made their choice.",
+    "matchzy.veto.rpsreveal": "{green}{0}{default}: {lightblue}{1}{default}  vs  {green}{2}{default}: {lightblue}{3}{default}",
+    "matchzy.veto.rpstie": "It's a tie! Captains, play again.",
+    "matchzy.veto.rpswinner": "{green}{0}{default} won Rock-Paper-Scissors!",
+    "matchzy.veto.rps.rock": "Rock",
+    "matchzy.veto.rps.paper": "Paper",
+    "matchzy.veto.rps.scissors": "Scissors",
+    "matchzy.veto.choicepending": "{green}{0}{default} chooses which team starts the veto.",
+    "matchzy.veto.choiceprompt": "Type {green}.vetostart{default} to start the veto, or {green}.vetoswap{default} to let {green}{0}{default} start it.",
+    "matchzy.veto.choicenotyours": "Only the captain of {green}{0}{default} can choose which team starts the veto.",
+    "matchzy.veto.chosestart": "{green}{0}{default} chose to start the veto.",
+    "matchzy.veto.choseswap": "{green}{0}{default} let {green}{1}{default} start the veto."
 }
