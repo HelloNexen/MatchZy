@@ -366,6 +366,13 @@ namespace MatchZy
                     ChangeMap(nextMap, 3);
                 });
             }
+            else
+            {
+                // The first map is the map the veto was played on: there is no map change, so the players stay on the
+                // sides they had during the veto (team1 CT, team2 T). If the side choice is the other way round, move
+                // them now, so the warmup, the ready checks and the team names all match their team's side.
+                PlacePlayersOnMatchTeams();
+            }
             isWarmup = true;
             readyAvailable = true;
             isPreVeto = false;
