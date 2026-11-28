@@ -59,6 +59,11 @@ namespace MatchZy
         [JsonPropertyName("veto_first")]
         public string VetoFirst { get; set; } = "team1";
 
+        // Who decides which team starts the veto ("team1", "team2" or "rps" for Rock-Paper-Scissors), from veto_choice.
+        // Null when the match config has no veto_choice: the veto then starts as set by veto_first / veto_mode.
+        [JsonPropertyName("veto_choice")]
+        public string? VetoChoice { get; set; } = null;
+
         [JsonPropertyName("changed_cvars")]
         public Dictionary<string, string> ChangedCvars { get; set; } = new();
 

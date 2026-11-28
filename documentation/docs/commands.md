@@ -1,9 +1,11 @@
 # Usage Commands
 Most of the commands can also be used using ! prefix instead of . (like !ready)
 
-- `.ready` Marks the player ready (Alias: `.r`)
+- `.ready` Marks the player ready (Alias: `.r`, `!r`)
 - `.unready` Marks the player unready (Alias: `.ur`, `.notready`)
 - `.forceready` Force-readies the player's team (Only works when using Match setup using JSON/Get5)
+- `.vetostart` / `.vetoswap` With [`veto_choice`](match_setup.md), the captain of the choosing team starts the veto, or lets the other team start it (Aliases: `.vetodebut` / `.vetoechange`)
+- `rock` / `paper` / `scissors` With `"veto_choice": "rps"`, each captain plays Rock-Paper-Scissors in **team chat** (also `pierre` / `feuille` / `ciseaux`, with or without a `.` or `!` prefix). A move sent to all chat is refused.
 - `.pause` Pauses the match in freezetime (Tactical or normal pause, depends on `matchzy_use_pause_command_for_tactical_pause`).
 - `.tech` Pauses the match in freezetime (technical pause, limited by `matchzy_max_tech_pauses`).
 - `.unpause` Request for unpausing the match. Both teams need to type .unpause to unpause the match. In a technical pause, the pausing team can cancel it before it takes effect, and any one team can unpause once `matchzy_tech_pause_time` has passed.
