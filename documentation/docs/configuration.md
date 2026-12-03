@@ -183,7 +183,9 @@ Again, inside `csgo/cfg/MatchZy`, files named `warmup.cfg`, `knife.cfg`, `live.c
 If these configs are not found in the expected location, MatchZy executes the default configs which are present in the code.
 
 ### Override CFGs
-Updating MatchZy overwrites the CFGs that come with it, so don't put your own settings in them. Create an override CFG in `csgo/cfg/MatchZy` instead: MatchZy executes `<name>_override.cfg` right after `<name>.cfg` (or after the default config in the code, if `<name>.cfg` is missing). MatchZy releases don't contain override CFGs, so updates never overwrite them. Only add the settings you want to change.
+Updating MatchZy overwrites the CFGs that come with it, so don't put your own settings in them. Create an override CFG in `csgo/cfg/MatchZy` instead: MatchZy executes `<name>_override.cfg` right after `<name>.cfg` (or after the default config in the code, if `<name>.cfg` is missing). Only add the settings you want to change.
+
+This fork's releases contain the Hello!Nexen override CFGs (`config_override.cfg` and `live_override.cfg`), so an update overwrites those two; any other override CFG is not part of the release and is kept.
 
 | CFG | Override CFG | Executed |
 | --- | --- | --- |
