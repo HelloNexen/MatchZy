@@ -8,6 +8,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      cssharp_version:
+        description: "CounterStrikeSharp version to build against (e.g. 1.0.376). Empty: the latest release."
+        required: false
+        default: ""
 
 jobs:
   build:
@@ -26,6 +31,16 @@ jobs:
         with:
           dotnet-version: '10.0'
 
+      - name: Resolve CounterStrikeSharp version
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CSSHARP_VERSION=$(bash .github/scripts/resolve-cssharp-version.sh "${{ github.event.inputs.cssharp_version }}")
+          echo "Building against CounterStrikeSharp v$CSSHARP_VERSION"
+          echo "CSSHARP_VERSION=$CSSHARP_VERSION" >> $GITHUB_ENV
+          # MSBuild reads environment variables as properties: MatchZy.csproj references this CounterStrikeSharp.API version
+          echo "CounterStrikeSharpVersion=$CSSHARP_VERSION" >> $GITHUB_ENV
+
       - name: Run unit tests
         run: dotnet test tests/MatchZy.Tests -c Release
 
@@ -35,8 +50,14 @@ jobs:
             MATCHZY_VERSION=$(grep -oP 'ModuleVersion\s*=>\s*"\K[^"]*' MatchZy.cs)
             echo "MATCHZY_VERSION=$MATCHZY_VERSION" >> $GITHUB_ENV
       - name: Build and Release Artifacts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          CSSHARP_VERSION=$(grep -Po '<PackageReference Include="CounterStrikeSharp.API" Version="\K\d+(\.\d+)*' MatchZy.csproj)
+          # CounterStrikeSharp admins, shipped in every package
+          add_cssharp_configs() {
+            mkdir -p package/addons/counterstrikesharp/configs
+            cp addons/counterstrikesharp/configs/admins.json package/addons/counterstrikesharp/configs/
+          }
           echo "Creating MatchZy base package with version: $MATCHZY_VERSION"
           dotnet publish -o package/addons/counterstrikesharp/plugins/MatchZy
           cp -r cfg package 
@@ -44,13 +65,14 @@ jobs:
           # database settings, saved lineups and the whitelist.
           rm -f package/cfg/MatchZy/admins.json package/cfg/MatchZy/database.json package/cfg/MatchZy/savednades.json package/cfg/MatchZy/whitelist.cfg
           mkdir -p package/addons/counterstrikesharp/gamedata && cp gamedata/matchzy.json package/addons/counterstrikesharp/gamedata/
+          add_cssharp_configs
           cd package && zip -q -r ../MatchZy-$MATCHZY_VERSION.zip * && cd ..
     
           echo "Creating package with CounterStrikeSharp (CSSharp) v$CSSHARP_VERSION for Linux"
           cd package/
           echo "Installing CounterStrikeSharp (CSSharp) v$CSSHARP_VERSION"
           [ -e addons/counterstrikesharp ] && rm -rf addons/counterstrikesharp && echo "CounterStrikeSharp removed" || echo "old CounterStrikeSharp not found"
-          curl -s https://api.github.com/repos/roflmuffin/CounterStrikeSharp/releases/tags/v$CSSHARP_VERSION |
+          curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/roflmuffin/CounterStrikeSharp/releases/tags/v$CSSHARP_VERSION |
               grep "/counterstrikesharp-with-runtime-linux-$CSSHARP_VERSION" |
               cut -d : -f 2,3 |
               tr -d \" |
@@ -63,6 +85,7 @@ jobs:
           dotnet publish -o package/addons/counterstrikesharp/plugins/MatchZy
 
           mkdir -p package/addons/counterstrikesharp/gamedata && cp gamedata/matchzy.json package/addons/counterstrikesharp/gamedata/
+          add_cssharp_configs
           cd package && zip -q -r ../MatchZy-$MATCHZY_VERSION-with-cssharp-linux.zip * && cd ..
 
           rm -r package/*
@@ -75,7 +98,7 @@ jobs:
           cd package/
           echo "Installing CounterStrikeSharp (CSSharp) v$CSSHARP_VERSION"
           [ -e addons/counterstrikesharp ] && rm -rf addons/counterstrikesharp && echo "CounterStrikeSharp removed" || echo "old CounterStrikeSharp not found"
-          curl -s https://api.github.com/repos/roflmuffin/CounterStrikeSharp/releases/tags/v$CSSHARP_VERSION |
+          curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/roflmuffin/CounterStrikeSharp/releases/tags/v$CSSHARP_VERSION |
               grep "/counterstrikesharp-with-runtime-windows-$CSSHARP_VERSION" |
               cut -d : -f 2,3 |
               tr -d \" |
@@ -88,6 +111,7 @@ jobs:
           dotnet publish -o package/addons/counterstrikesharp/plugins/MatchZy
 
           mkdir -p package/addons/counterstrikesharp/gamedata && cp gamedata/matchzy.json package/addons/counterstrikesharp/gamedata/
+          add_cssharp_configs
           cd package && zip -q -r ../MatchZy-$MATCHZY_VERSION-with-cssharp-windows.zip * && cd ..
 
       - name: Create Release
@@ -100,6 +124,8 @@ jobs:
           tag_name: ${{ env.MATCHZY_VERSION }}
           body: |
             Please see the [`CHANGELOG.md`](https://github.com/shobhit-pathak/MatchZy/blob/main/CHANGELOG.md) for details on changes.
+
+            Built against CounterStrikeSharp v${{ env.CSSHARP_VERSION }} (included in the with-cssharp packages).
 
             Installation:
             There are 3 files attached here:

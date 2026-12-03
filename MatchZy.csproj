@@ -6,10 +6,13 @@
     <Nullable>enable</Nullable>
     <!-- Keep in sync with ModuleVersion in MatchZy.cs. The SDK appends the git commit (0.9.3+<sha>), logged on load. -->
     <Version>0.9.3</Version>
+    <!-- CI builds against the latest CounterStrikeSharp release (.github/scripts/resolve-cssharp-version.sh) by setting
+         this property; local builds use this version. -->
+    <CounterStrikeSharpVersion Condition="'$(CounterStrikeSharpVersion)' == ''">1.0.376</CounterStrikeSharpVersion>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CounterStrikeSharp.API" Version="1.0.376">
+    <PackageReference Include="CounterStrikeSharp.API" Version="$(CounterStrikeSharpVersion)">
         <PrivateAssets>none</PrivateAssets>
         <ExcludeAssets>runtime</ExcludeAssets>
         <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
