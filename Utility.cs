@@ -1456,7 +1456,7 @@ namespace MatchZy
         private static string OverrideCfgPath(string cfgPath) => Path.ChangeExtension(cfgPath, null) + "_override.cfg";
 
         // Runs the admin's MatchZy/<name>_override.cfg, if there is one, after MatchZy/<name>.cfg (or after the default CFG
-        // when that is missing). Releases don't contain override CFGs, so updates don't overwrite the settings in them.
+        // when that is missing). Only the override CFGs in this repository's cfg/MatchZy are part of a release.
         private void ExecOverrideCfg(string cfgPath)
         {
             string overrideCfgPath = OverrideCfgPath(cfgPath);

@@ -18,7 +18,7 @@ namespace MatchZy
 
         public override string ModuleName => "MatchZy";
 
-        public override string ModuleVersion => "0.9.3-hn.3";
+        public override string ModuleVersion => "0.9.3-hn.4";
 
         public override string ModuleAuthor => "WD- (https://github.com/shobhit-pathak/)";
 

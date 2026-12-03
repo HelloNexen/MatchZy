@@ -17,6 +17,15 @@ jobs:
         with:
           dotnet-version: '10.0'
 
+      - name: Resolve CounterStrikeSharp version
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CSSHARP_VERSION=$(bash .github/scripts/resolve-cssharp-version.sh)
+          echo "Building against CounterStrikeSharp v$CSSHARP_VERSION"
+          # MSBuild reads environment variables as properties: MatchZy.csproj references this CounterStrikeSharp.API version
+          echo "CounterStrikeSharpVersion=$CSSHARP_VERSION" >> $GITHUB_ENV
+
       - name: Build plugin
         run: dotnet build MatchZy.csproj -c Release
 
