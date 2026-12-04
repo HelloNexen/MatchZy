@@ -256,7 +256,44 @@ public class MatchZyPauseEvent : MatchZyMapEvent
     [JsonPropertyName("pause_type")]
     public required string PauseType { get; init; }
 
+    // Not in Get5: tactical timeouts used by each team, when known.
+    [JsonPropertyName("tactical_timeouts")]
+    public MatchZyTacticalTimeouts? TacticalTimeouts { get; init; }
+
     public MatchZyPauseEvent(string eventName) : base(eventName)
+    {
+    }
+}
+
+public class MatchZyTimeoutCount
+{
+    [JsonPropertyName("used")]
+    public required int Used { get; init; }
+
+    [JsonPropertyName("max")]
+    public required int Max { get; init; }
+}
+
+public class MatchZyTacticalTimeouts
+{
+    [JsonPropertyName("team1")]
+    public required MatchZyTimeoutCount Team1 { get; init; }
+
+    [JsonPropertyName("team2")]
+    public required MatchZyTimeoutCount Team2 { get; init; }
+
+    // The counts are those of overtime (mp_team_timeout_ot_max).
+    [JsonPropertyName("overtime")]
+    public required bool Overtime { get; init; }
+}
+
+// Not in Get5: the tactical timeouts used by each team changed (timeout called, new map, overtime).
+public class MatchZyTacticalTimeoutsEvent : MatchZyMapEvent
+{
+    [JsonPropertyName("tactical_timeouts")]
+    public required MatchZyTacticalTimeouts TacticalTimeouts { get; init; }
+
+    public MatchZyTacticalTimeoutsEvent() : base("tactical_timeouts")
     {
     }
 }
