@@ -65,10 +65,33 @@ namespace MatchZy
         [ConsoleCommand("css_r", "Marks the player ready")]
         public void OnPlayerReadyShort(CCSPlayerController? player, CommandInfo? command) => OnPlayerReady(player, command);
 
+        // Tick at which a player's last ready / unready command ran, so that the chat fallback does not run it twice.
+        private readonly Dictionary<int, int> readyCommandTick = new();
+
+        private void MarkReadyCommandRun(CCSPlayerController player)
+        {
+            if (player.UserId.HasValue) readyCommandTick[player.UserId.Value] = Server.TickCount;
+        }
+
+        // "!r", "!ready", "!unready"... are run by CounterStrikeSharp (css_r...) right before the chat event, when "!" (or "/")
+        // is one of its chat triggers. When it did not run them (trigger not set up on the server, message not recognised),
+        // they are run from the chat event, like ".r".
+        private void RunChatReadyFallback(CCSPlayerController? player, string message)
+        {
+            if (player == null || !player.UserId.HasValue) return;
+            bool? ready = ReadyChatLogic.ParseBangReadyCommand(message);
+            if (ready == null) return;
+            if (readyCommandTick.TryGetValue(player.UserId.Value, out int tick) && tick == Server.TickCount) return;
+            Log($"[ReadyChatFallback] \"{message}\" from {player.PlayerName} was not run by CounterStrikeSharp, running it.");
+            if (ready.Value) OnPlayerReady(player, null);
+            else OnPlayerUnReady(player, null);
+        }
+
         [ConsoleCommand("css_ready", "Marks the player ready")]
         public void OnPlayerReady(CCSPlayerController? player, CommandInfo? command)
         {
             if (player == null) return;
+            MarkReadyCommandRun(player);
             Log($"[!ready command] Sent by: {player.UserId} readyAvailable: {readyAvailable} matchStarted: {matchStarted}");
             if (IsJoinReadyMode() && readyAvailable && !matchStarted)
             {
@@ -105,6 +128,7 @@ namespace MatchZy
         public void OnPlayerUnReady(CCSPlayerController? player, CommandInfo? command)
         {
             if (player == null) return;
+            MarkReadyCommandRun(player);
             Log($"[!unready command] {player.UserId}");
             if (IsJoinReadyMode() && readyAvailable && !matchStarted)
             {
