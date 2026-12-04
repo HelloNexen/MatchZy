@@ -18,7 +18,7 @@ namespace MatchZy
 
         public override string ModuleName => "MatchZy";
 
-        public override string ModuleVersion => "0.9.3-hn.5";
+        public override string ModuleVersion => "0.9.3-hn.6";
 
         public override string ModuleAuthor => "WD- (https://github.com/shobhit-pathak/)";
 
@@ -471,6 +471,7 @@ namespace MatchZy
                 if (commandActions.ContainsKey(message)) {
                     commandActions[message](player, null);
                 }
+                RunChatReadyFallback(player, message);
 
                 // Rock-Paper-Scissors moves ("pierre", ".rock", "!ciseaux"...), only read from this event as it tells whether
                 // the message went to team chat: a move sent to all chat is refused. Not a [ConsoleCommand], so that
