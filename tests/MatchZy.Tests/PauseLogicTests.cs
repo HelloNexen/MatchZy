@@ -39,6 +39,32 @@ public class PauseLogicTests
     public void PauseCountSuffix(int number, int max, string expected) => Assert.Equal(expected, PauseLogic.PauseCountSuffix(number, max));
 
     [Theory]
+    [InlineData(3, 3, 0)]   // none used
+    [InlineData(1, 3, 2)]
+    [InlineData(0, 3, 3)]
+    [InlineData(1, 1, 0)]   // overtime: 0/1
+    [InlineData(0, 1, 1)]
+    [InlineData(2, 1, 0)]   // more left than the overtime limit (carried over): none used
+    [InlineData(-1, 3, 3)]
+    public void TacticalTimeoutsUsed(int remaining, int max, int expectedUsed)
+    {
+        var count = PauseLogic.TacticalTimeoutsUsed(remaining, max);
+        Assert.Equal(expectedUsed, count.Used);
+        Assert.Equal(max, count.Max);
+    }
+
+    [Fact]
+    public void TacticalTimeoutsDisabled() => Assert.Equal(new TacticalTimeoutCount(0, 0), PauseLogic.TacticalTimeoutsUsed(0, 0));
+
+    [Theory]
+    [InlineData(0, 24, false)]
+    [InlineData(23, 24, false)]
+    [InlineData(24, 24, true)]
+    [InlineData(30, 24, true)]
+    [InlineData(5, 0, false)]
+    public void IsOvertime(int played, int maxRounds, bool expected) => Assert.Equal(expected, PauseLogic.IsOvertime(played, maxRounds));
+
+    [Theory]
     [InlineData(PauseType.Technical, "technical")]
     [InlineData(PauseType.Tactical, "tactical")]
     [InlineData(PauseType.Admin, "admin")]

@@ -10,6 +10,9 @@ namespace MatchZy
         Backup,
     }
 
+    // Tactical timeouts a team has used out of the ones it gets in the current phase (regulation or overtime).
+    public readonly record struct TacticalTimeoutCount(int Used, int Max);
+
     // Technical pauses as in Get5 (pausing.sp): a team can call a number of them per map (0 = unlimited), and once a pause has
     // lasted the time limit (0 = none), any one team can unpause it instead of both. A pause only takes effect (and is
     // counted) at freeze time; until then the pausing team can cancel it.
@@ -39,6 +42,19 @@ namespace MatchZy
         public static string PauseCountSuffix(int pauseNumber, int maxPauses)
         {
             return maxPauses > 0 ? $" ({pauseNumber}/{maxPauses})" : "";
+        }
+
+        // Tactical timeouts are CS2's own (mp_team_timeout_max, and mp_team_timeout_ot_max in overtime): the game only keeps
+        // the number a side has left, so the number used is derived from the limit of the current phase.
+        public static TacticalTimeoutCount TacticalTimeoutsUsed(int remaining, int max)
+        {
+            if (max <= 0) return new TacticalTimeoutCount(0, 0);
+            return new TacticalTimeoutCount(Math.Clamp(max - remaining, 0, max), max);
+        }
+
+        public static bool IsOvertime(int roundsPlayed, int maxRounds)
+        {
+            return maxRounds > 0 && roundsPlayed >= maxRounds;
         }
 
         public static string ToEventName(PauseType type)

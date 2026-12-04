@@ -145,6 +145,7 @@ public partial class MatchZy
             MapNumber = pauseMapNumber,
             Team = pausingTeamNumber == 1 ? "team1" : pausingTeamNumber == 2 ? "team2" : "none",
             PauseType = PauseLogic.ToEventName(currentPauseType),
+            TacticalTimeouts = ReadTacticalTimeouts()?.Counts,
         };
         Task.Run(async () => await SendEventAsync(pauseEvent));
     }

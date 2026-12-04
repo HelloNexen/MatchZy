@@ -18,7 +18,7 @@ namespace MatchZy
 
         public override string ModuleName => "MatchZy";
 
-        public override string ModuleVersion => "0.9.3-hn.4";
+        public override string ModuleVersion => "0.9.3-hn.5";
 
         public override string ModuleAuthor => "WD- (https://github.com/shobhit-pathak/)";
 
@@ -138,6 +138,8 @@ namespace MatchZy
 
             // Ready-up time limit (get5_time_to_start), checked every second like Get5's Timer_CheckReady. Not tied to a map.
             AddTimer(1.0f, CheckReadyTime, TimerFlags.REPEAT);
+            // Tactical timeouts (CS2's own) reported to the web panel like the other pauses.
+            StartTacticalTimeoutWatch();
 
             // This sets default config ConVars
             Server.ExecuteCommand("execifexists MatchZy/config.cfg");
@@ -378,6 +380,7 @@ namespace MatchZy
                 bombStats.Clear();
                 // A pause does not carry over to another map.
                 StopPauseTracking(false);
+                ResetTacticalTimeoutWatch();
                 AddTimer(1.0f, () => {
                     if (!isMatchSetup)
                     {
