@@ -29,6 +29,7 @@
     <Compile Include="..\..\LineupFormat.cs" Link="Plugin\LineupFormat.cs" />
     <Compile Include="..\..\ReadyTimeLogic.cs" Link="Plugin\ReadyTimeLogic.cs" />
     <Compile Include="..\..\PauseLogic.cs" Link="Plugin\PauseLogic.cs" />
+    <Compile Include="..\..\MatchPhaseLogic.cs" Link="Plugin\MatchPhaseLogic.cs" />
     <Compile Include="..\..\LiveEventLogic.cs" Link="Plugin\LiveEventLogic.cs" />
     <Compile Include="..\..\VetoChoiceLogic.cs" Link="Plugin\VetoChoiceLogic.cs" />
     <Compile Include="..\..\ReadyChatLogic.cs" Link="Plugin\ReadyChatLogic.cs" />
