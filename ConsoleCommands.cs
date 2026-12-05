@@ -253,7 +253,6 @@ namespace MatchZy
 
         [ConsoleCommand("css_fp", "Pause the match an admin")]
         [ConsoleCommand("css_forcepause", "Pause the match as an admin")]
-        [ConsoleCommand("sm_pause", "Pause the match as an admin")]
         public void OnForcePauseCommand(CCSPlayerController? player, CommandInfo? command)
         {
             ForcePauseMatch(player, command);
@@ -261,7 +260,6 @@ namespace MatchZy
 
         [ConsoleCommand("css_fup", "Unpause the match an admin")]
         [ConsoleCommand("css_forceunpause", "Unpause the match as an admin")]
-        [ConsoleCommand("sm_unpause", "Unpause the match as an admin")]
         public void OnForceUnpauseCommand(CCSPlayerController? player, CommandInfo? command)
         {
             ForceUnpauseMatch(player, command);
