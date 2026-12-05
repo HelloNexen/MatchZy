@@ -140,6 +140,8 @@ namespace MatchZy
             AddTimer(1.0f, CheckReadyTime, TimerFlags.REPEAT);
             // Tactical timeouts (CS2's own) reported to the web panel like the other pauses.
             StartTacticalTimeoutWatch();
+            // Phase of the match (live, pauses, halftime, between overtimes) reported to the web panel.
+            StartMatchPhaseWatch();
 
             // This sets default config ConVars
             Server.ExecuteCommand("execifexists MatchZy/config.cfg");

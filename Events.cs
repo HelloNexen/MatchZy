@@ -298,6 +298,25 @@ public class MatchZyTacticalTimeoutsEvent : MatchZyMapEvent
     }
 }
 
+// Not in Get5: what the match is doing (live rounds, technical pause, tactical timeout, halftime, between overtimes, or
+// none), sent when it changes and again every 30 seconds while a map is live.
+public class MatchZyMatchPhaseEvent : MatchZyMapEvent
+{
+    [JsonPropertyName("phase")]
+    public required string Phase { get; init; }
+
+    // Team that called the pause or tactical timeout: team1 / team2, none otherwise.
+    [JsonPropertyName("team")]
+    public required string Team { get; init; }
+
+    [JsonPropertyName("round_number")]
+    public required int RoundNumber { get; init; }
+
+    public MatchZyMatchPhaseEvent() : base("match_phase")
+    {
+    }
+}
+
 public class MatchZySeriesResultEvent : MatchZyMatchEvent
 {
     [JsonPropertyName("time_until_restore")]
